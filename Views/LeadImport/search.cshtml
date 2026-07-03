@@ -1,0 +1,189 @@
+﻿@model CRM_Management.Models.Lead
+
+@{
+    ViewData["Title"] = "Lead Lookup";
+}
+
+<div class="container mt-4">
+
+    <!-- Search Card -->
+    <div class="card border-0 shadow-sm rounded-4 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="lookup-icon me-3">
+
+                    <i class="bi bi-search"></i>
+
+                </div>
+
+                <div>
+
+                    <h3 class="mb-1 fw-bold">Lead Lookup</h3>
+
+                    <small class="text-muted">
+                        Search customer using phone number
+                    </small>
+
+                </div>
+
+            </div>
+
+            <form method="get">
+
+                <div class="row align-items-end">
+
+                    <div class="col-md-10">
+
+                        <label class="form-label fw-semibold">
+                            Phone Number
+                        </label>
+
+                        <input type="text"
+                               name="phone"
+                               class="form-control form-control-lg"
+                               placeholder="Enter customer's phone number" />
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+
+                            <i class="bi bi-search me-1"></i>
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    @if (Model != null)
+    {
+        
+            int age = 0;
+
+            if (Model.DateOfBirth.HasValue)
+            {
+                age = DateTime.Today.Year - Model.DateOfBirth.Value.Year;
+
+                if (Model.DateOfBirth.Value > DateTime.Today.AddYears(-age))
+                {
+                    age--;
+                }
+            }
+        
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-header bg-white border-0 pt-4 px-4">
+
+                <h4 class="fw-bold mb-0">
+
+                    <i class="bi bi-person-vcard me-2 text-primary"></i>
+
+                    Customer Details
+
+                </h4>
+
+            </div>
+
+            <div class="card-body px-4 pb-4">
+
+                <div class="row gy-4">
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Customer Name</small>
+                        <h6>@Model.CustomerName</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Phone Number</small>
+                        <h6>@Model.Phone</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Email</small>
+                        <h6>@Model.Email</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Gender</small>
+                        <h6>@Model.Gender</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Date of Birth</small>
+                        <h6>@Model.DateOfBirth?.ToString("dd-MM-yyyy")</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Age</small>
+                        <h6>@age Years</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">City</small>
+                        <h6>@Model.City</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Pincode</small>
+                        <h6>@Model.Pincode</h6>
+                    </div>
+
+                    <div class="col-md-4">
+                        <small class="text-muted">Lead Status</small>
+
+                        <span class="badge bg-primary px-3 py-2">
+                            @Model.Status
+                        </span>
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Created Date</small>
+                        <h6>@Model.CreatedDate.ToString("dd-MM-yyyy hh:mm tt")</h6>
+                    </div>
+
+                    <div class="col-md-6">
+                        <small class="text-muted">Assigned Employee</small>
+                        <h6>@(Model.Employee?.Name ?? "Not Assigned")</h6>
+                    </div>
+
+                </div>
+
+                <hr class="my-4"/>
+
+                <div class="text-end">
+
+                    <a asp-controller="Report"
+                       asp-action="ConversationHistory"
+                       asp-route-leadId="@Model.LeadId"
+                       class="btn btn-outline-primary">
+
+                        <i class="bi bi-clock-history me-2"></i>
+
+                        View Conversation History
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div> 

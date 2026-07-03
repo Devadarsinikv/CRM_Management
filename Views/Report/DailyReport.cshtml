@@ -1,0 +1,64 @@
+﻿@model CRM_Management.Models.ReportVM
+
+@{
+    ViewData["Title"] = "Daily Report";
+}
+
+<h2 class="mb-4">Daily Report</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Today's Leads</h5>
+                <h2>@Model.TodayLeads</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Today's Calls</h5>
+                <h2>@Model.TodayCalls</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Today's Follow-Ups</h5>
+                <h2>@Model.TodayFollowUps</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Today's Converted Leads</h5>
+                <h2>@Model.TodayConverted</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Today's Pending Leads</h5>
+                <h2>@Model.TodayPending</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Reports
+</a>

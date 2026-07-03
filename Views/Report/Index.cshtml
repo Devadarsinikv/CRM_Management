@@ -1,0 +1,454 @@
+﻿@model CRM_Management.ViewModels.ReportFilterViewModel
+
+ 
+
+    <div class="container-fluid py-4" style="background:#f4f7fc;min-height:100vh;">
+
+        <h2 class="fw-bold text-dark mb-1">
+            Reports
+        </h2>
+
+        <p class="text-secondary mb-4">
+            Generate and review lead and telecaller performance reports.
+        </p>
+
+        <div class="card border-0 shadow-sm rounded-4">
+
+            <div class="card-body p-4">
+
+                <h5 class="fw-bold mb-4">
+                    📊 Report Filters
+                </h5>
+
+                <form asp-action="Index" method="post">
+
+                    <div class="row">
+
+                        <div class="col-lg-3 mb-4">
+
+                            <label class="form-label text-uppercase fw-semibold text-secondary small">
+                                From Date
+                            </label>
+
+                            <input asp-for="FromDate"
+                                   type="date"
+                                   class="form-control form-control-lg rounded-3" />
+
+                        </div>
+
+                        <div class="col-lg-3 mb-4">
+
+                            <label class="form-label text-uppercase fw-semibold text-secondary small">
+                                To Date
+                            </label>
+
+                            <input asp-for="ToDate"
+                                   type="date"
+                                   class="form-control form-control-lg rounded-3" />
+
+                        </div>
+
+                        <div class="col-lg-3 mb-4">
+
+                            <label class="form-label text-uppercase fw-semibold text-secondary small">
+                                Report Type
+                            </label>
+
+                            <select asp-for="ReportType"
+                                    asp-items="Model.ReportTypes"
+                                    class="form-select form-select-lg rounded-3">
+                            </select>
+
+                        </div>
+
+                        <div class="col-lg-3 mb-4">
+
+                            <label class="form-label text-uppercase fw-semibold text-secondary small">
+                                Employee
+                            </label>
+
+                            <select asp-for="EmployeeId"
+                                    asp-items="Model.Employees"
+                                    class="form-select form-select-lg rounded-3">
+                            </select>
+
+                        </div>
+
+                        <div class="col-lg-3">
+
+                            <label class="form-label text-uppercase fw-semibold text-secondary small">
+                                Product
+                            </label>
+
+                            <select asp-for="ProductId"
+                                    asp-items="Model.Products"
+                                    class="form-select form-select-lg rounded-3">
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4">
+
+                        <button type="submit"
+                                class="btn px-4 py-2 text-white"
+                                style="background:#232d52;">
+
+                            📊 Generate Report
+
+                        </button>
+
+                        <button type="reset"
+                                class="btn btn-outline-secondary ms-2 px-4 py-2">
+
+                            Reset
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+    <!-- Report Preview Modal -->
+
+    <div class="modal fade"
+         id="reportModal"
+         tabindex="-1">
+
+        <div class="modal-dialog modal-xl">
+
+            <div class="modal-content">
+
+                <div class="modal-header text-white"
+                     style="background:#232d52;">
+                    <h5 class="modal-title">
+                        📊 Report Preview
+                    </h5>
+
+                    <button type="button"
+                            class="btn-close btn-close-white"
+                            data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="reportContent">
+
+                        @if (Model.LeadSummary != null)
+                        {
+                            <h3 class="text-center mb-4">
+
+                                📊 Lead Summary Report
+
+                            </h3>
+
+                            <table class="table table-bordered">
+
+                                <tr>
+
+                                    <th>Total Leads</th>
+
+                                    <td>@Model.LeadSummary.TotalLeads</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>New Leads</th>
+
+                                    <td>@Model.LeadSummary.NewLeads</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Interested Leads</th>
+
+                                    <td>@Model.LeadSummary.InterestedLeads</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Converted Leads</th>
+
+                                    <td>@Model.LeadSummary.ConvertedLeads</td>
+
+                                </tr>
+
+                                <tr>
+
+                                    <th>Rejected Leads</th>
+
+                                    <td>@Model.LeadSummary.RejectedLeads</td>
+
+                                </tr>
+
+                            </table>
+                        }
+                        else if (Model.CallHistory != null)
+                        {
+                            <h3 class="text-center mb-4">
+                                📞 Call History Report
+                            </h3>
+
+                            <table class="table table-bordered table-hover">
+
+                                <thead class=" style=" background:#eaf1ff;"">
+
+                                    <tr>
+                                        <th>Date & Time</th>
+                                        <th>Customer</th>
+                                        <th>Employee</th>
+                                        <th>Call Status</th>
+                                        <th>Lead Status</th>
+                                        <th>Conversation</th>
+                                        <th>Follow-Up Date</th>
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var item in Model.CallHistory)
+                                    {
+                                        <tr>
+
+                                            <td>@item.CallDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+
+                                            <td>@item.CustomerName</td>
+
+                                            <td>@item.EmployeeName</td>
+
+                                            <td>@item.CallStatus</td>
+
+                                            <td>@item.LeadStatus</td>
+
+                                            <td>@item.Conversation</td>
+
+                                            <td>@item.NextFollowUpDate?.ToString("dd-MM-yyyy")</td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+                        }
+                        else if (Model.EmployeePerformance != null)
+                        {
+                            <h3 class="text-center mb-4">
+                                👨‍💼 Employee Performance Report
+                            </h3>
+
+                            <table class="table table-bordered table-striped">
+
+                                <thead class=" style=" background:#eaf1ff;"">
+
+                                    <tr>
+
+                                        <th>Employee</th>
+
+                                        <th>Total Calls</th>
+
+                                        <th>Connected</th>
+
+                                        <th>Callback</th>
+
+                                        <th>Converted </th>
+
+                                        <th>Conversion Rate</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var item in Model.EmployeePerformance)
+                                    {
+                                        <tr>
+
+                                            <td>@item.EmployeeName</td>
+
+                                            <td>@item.TotalCalls</td>
+
+                                            <td>@item.ConnectedCalls</td>
+
+                                            <td>@item.CallbackCalls</td>
+
+                                            <td>@item.ConvertedCustomers</td>
+
+                                            <td>@item.ConversionRate %</td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+                        }
+                        else if (Model.ProductSummary != null)
+                        {
+                            <h3 class="text-center mb-4">
+                                🏍️ Product Summary Report
+                            </h3>
+
+                            <table class="table table-bordered table-striped">
+
+                                <thead class=" style=" background:#eaf1ff;"">
+
+                                    <tr>
+
+                                        <th>Product</th>
+
+                                        <th>Total Leads</th>
+
+                                        <th>Interested Leads</th>
+
+                                        <th>Converted Leads</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var item in Model.ProductSummary)
+                                    {
+                                        <tr>
+
+                                            <td>@item.ProductName</td>
+
+                                            <td>@item.TotalLeads</td>
+
+                                            <td>@item.InterestedLeads</td>
+
+                                            <td>@item.ConvertedLeads</td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+                        }
+                        else if (Model.PendingFollowUps != null)
+                        {
+                            <h3 class="text-center mb-4">
+                                📅 Pending Follow-Up Report
+                            </h3>
+
+                            <table class="table table-bordered table-striped">
+
+                                <thead class=" style=" background:#eaf1ff;"">
+
+                                    <tr>
+
+                                        <th>Follow-Up Date</th>
+
+                                        <th>Customer</th>
+
+                                        <th>Employee</th>
+
+                                        <th>Product</th>
+
+                                        <th>Lead Status</th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    @foreach (var item in Model.PendingFollowUps)
+                                    {
+                                        <tr>
+
+                                            <td>@item.FollowUpDate.ToString("dd-MM-yyyy")</td>
+
+                                            <td>@item.CustomerName</td>
+
+                                            <td>@item.EmployeeName</td>
+
+                                            <td>@item.ProductName</td>
+
+                                            <td>
+                                                <span class="badge bg-warning text-dark">
+                                                    @item.LeadStatus
+                                                </span>
+                                            </td>
+
+                                        </tr>
+                                    }
+
+                                </tbody>
+
+                            </table>
+                        }
+                        else
+                        {
+                            <div class="text-center p-5">
+
+                                <h4>No report generated.</h4>
+
+                                <p>Select filters and click Generate Report.</p>
+
+                            </div>
+                        }
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <form asp-action="DownloadPdf" method="post">
+
+                        <input type="hidden" asp-for="FromDate" />
+                        <input type="hidden" asp-for="ToDate" />
+                        <input type="hidden" asp-for="ReportType" />
+                        <input type="hidden" asp-for="EmployeeId" />
+                        <input type="hidden" asp-for="ProductId" />
+
+                        <button type="submit" class="btn btn-success">
+                            📄 Download PDF
+                        </button>
+
+                    </form>
+
+                    <button class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+
+                        Close
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+@section Scripts
+{
+    @if (ViewBag.ShowModal != null)
+    {
+        <script>
+
+            var modal = new bootstrap.Modal(
+                document.getElementById('reportModal'));
+
+            modal.show();
+
+        </script>
+    }
+}

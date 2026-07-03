@@ -1,0 +1,105 @@
+﻿@model IEnumerable<CRM_Management.ViewModels.CallHistoryViewModel>
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4 class="mb-0">
+                📞 Customer Conversation History
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-bordered table-hover align-middle">
+
+                        <thead class="table-primary">
+
+                            <tr>
+
+                                <th>Date & Time</th>
+
+                                <th>Customer</th>
+
+                                <th>Employee</th>
+
+                                <th>Call Status</th>
+
+                                <th>Lead Status</th>
+
+                                <th style="width:35%">Conversation</th>
+
+                                <th>Follow-Up</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+
+                                    <td>@item.CallDate.ToString("dd-MM-yyyy hh:mm tt")</td>
+
+                                    <td>@item.CustomerName</td>
+
+                                    <td>@item.EmployeeName</td>
+
+                                    <td>@item.CallStatus</td>
+
+                                    <td>@item.LeadStatus</td>
+
+                                    <td>@item.ConversationNotes</td>
+
+                                    <td>
+                                        @(item.FollowUpDate?.ToString("dd-MM-yyyy") ?? "-")
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-5">
+
+                    <h5>No Conversation History Found</h5>
+
+                    <p class="text-muted">
+                        No calls have been recorded for this customer.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+        <div class="card-footer text-end">
+
+            <a asp-controller="LeadImport"
+               asp-action="Search"
+               class="btn btn-secondary">
+
+                ← Back to Customer Lookup
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

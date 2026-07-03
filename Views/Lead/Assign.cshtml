@@ -1,0 +1,46 @@
+﻿@model CRM_Management.Models.Lead
+
+<h2>Assign Lead</h2>
+
+<form asp-action="Assign">
+
+    <input type="hidden"
+           name="LeadId"
+           value="@Model.LeadId" />
+
+    <div class="mb-3">
+        <label>Customer</label>
+
+        <input value="@Model.CustomerName"
+               class="form-control"
+               readonly />
+    </div>
+
+    <div class="mb-3">
+
+        <label>Assign Employee</label>
+
+        <select name="AssignedEmployeeId"
+                class="form-control">
+
+            <option value="">
+                Select Employee
+            </option>
+
+            @foreach (var emp in ViewBag.Employees)
+            {
+                <option value="@emp.EmployeeId">
+                    @emp.Name
+                </option>
+            }
+
+        </select>
+
+    </div>
+
+    <button type="submit"
+            class="btn btn-primary">
+        Assign Lead
+    </button>
+
+</form> 

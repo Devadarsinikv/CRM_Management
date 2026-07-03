@@ -1,0 +1,58 @@
+﻿@model CRM_Management.Models.Lead
+
+<h2>Create Lead</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div>
+        <label>DOB</label>
+        <input asp-for="DateOfBirth" class="form-control" />
+    </div>
+
+    <div>
+        <label>Gender</label>
+        <input asp-for="Gender" class="form-control" />
+    </div>
+
+    <div>
+        <label>City</label>
+        <input asp-for="City" class="form-control" />
+    </div>
+
+    <div>
+        <label>Pincode</label>
+        <input asp-for="Pincode" class="form-control" />
+    </div>
+    <div>
+        <label>Interested Product</label>
+
+        <select asp-for="PreferredProductId"
+                asp-items="ViewBag.Products"
+                class="form-control">
+
+            <option value="">-- Select Product --</option>
+
+        </select>
+
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+</form>

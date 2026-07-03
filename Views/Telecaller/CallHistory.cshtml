@@ -1,0 +1,58 @@
+﻿@model IEnumerable<CRM_Management.ViewModels.CallHistoryViewModel>
+
+<h2>Call History</h2>
+
+<table class="table table-bordered table-hover">
+
+     
+        <thead style="background-color:cornflowerblue; color:white;">
+            
+
+        <tr>
+
+            <th>Date & Time</th>
+
+            <th>Call Status</th>
+
+            <th>Lead Status</th>
+
+            <th>Conversation</th>
+
+            <th>Follow-Up Date</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>
+                    @item.CallDate.ToString("dd-MM-yyyy hh:mm tt")
+                </td>
+
+                <td>
+                    @item.CallStatus
+                </td>
+
+                <td>
+                    @item.LeadStatus
+                </td>
+
+                <td>
+                    @item.ConversationNotes
+                </td>
+
+                <td>
+                    @(item.FollowUpDate?.ToString("dd-MM-yyyy") ?? "-")
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

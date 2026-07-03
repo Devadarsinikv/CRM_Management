@@ -1,0 +1,58 @@
+﻿@model IEnumerable<CRM_Management.Models.FollowUp>
+
+@{
+    ViewData["Title"] = "Follow Up List";
+}
+
+<h2>Follow Up List</h2>
+
+<p>
+    <a asp-action="Index" class="btn btn-primary">
+        Refresh
+    </a>
+</p>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+
+            <th>Customer</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th>Employee</th>
+            }
+            <th>Follow Up Date</th>
+
+            <th>Status</th>
+
+            <th>Remarks</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.Lead?.CustomerName</td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>@item.Employee?.Name</td>
+                }
+                <td>@item.FollowUpDate.ToString("dd-MM-yyyy")</td>
+
+                <td>@item.Status</td>
+
+                
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>

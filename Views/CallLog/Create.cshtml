@@ -1,0 +1,46 @@
+﻿@model CRM_Management.Models.CallLog
+
+<h2>Add Call Log</h2>
+
+<form asp-action="Create">
+
+    <input type="hidden" asp-for="LeadId" />
+
+    <input type="hidden" asp-for="EmployeeId" />
+
+    <div class="mb-3">
+
+        <label>Customer</label>
+
+        <input class="form-control"
+               value="@ViewBag.CustomerName"
+               readonly />
+
+    </div>
+    <div class="mb-3">
+
+        <label>Call Status</label>
+
+        <select asp-for="CallStatus"
+                class="form-control">
+
+            <option>Connected</option>
+            <option>No Answer</option>
+            <option>Busy</option>
+            <option>Interested</option>
+            <option>Not Interested</option>
+            <option>Call Back Later</option>
+            <option>Converted</option>
+
+        </select>
+
+    </div>
+
+     
+
+    <button type="submit"
+            class="btn btn-success">
+        Save
+    </button>
+
+</form>

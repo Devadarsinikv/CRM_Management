@@ -1,0 +1,47 @@
+﻿@model CRM_Management.Models.Conversation
+
+@{
+    ViewData["Title"] = "Add Conversation";
+}
+
+<h2>Add Conversation</h2>
+
+<hr />
+
+<form asp-action="Create" method="post">
+
+    <input type="hidden" asp-for="LeadId" />
+
+    <div class="mb-3">
+        <label class="form-label">Conversation Notes</label>
+
+        <textarea asp-for="ConversationNotes"
+                  class="form-control"
+                  rows="6"
+                  placeholder="Enter customer discussion...">
+        </textarea>
+
+        <span asp-validation-for="ConversationNotes"
+              class="text-danger"></span>
+    </div>
+
+    <button type="submit"
+            class="btn btn-success">
+        Save Conversation
+    </button>
+
+    <a asp-controller="Lead"
+       asp-action="Details"
+       asp-route-id="@Model.LeadId"
+       class="btn btn-secondary">
+        Back
+    </a>
+
+</form>
+
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

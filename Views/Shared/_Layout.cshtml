@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - CRM_Management</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/CRM_Management.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+</head>
+ 
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light border-bottom box-shadow mb-3" style="background:#23345d ;">
+            <div class="container-fluid">
+                <a class="navbar-brand text-white fw-bold fs-3"
+                   asp-controller="Dashboard"
+                   asp-action="Index">
+
+                    <span style="color:#ff9d2d;">●</span>
+
+                    CRM
+
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+
+                    <ul class="navbar-nav flex-grow-1">
+
+                        
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <partial name="_AdminMenu" />
+                        }
+
+                        @if (User.IsInRole("Manager"))
+                        {
+                            <partial name="_ManagerMenu" />
+                        }
+
+                        @if (User.IsInRole("Telecaller"))
+                        {
+                            <partial name="_AgentMenu" />
+                        }
+                        
+
+                    </ul>
+
+                    <ul class="navbar-nav">
+
+                        @if (User.Identity != null && User.Identity.IsAuthenticated)
+                        {
+                            <li class="nav-item">
+                                <span class="text-white me-3">
+
+                                    Hello,
+
+                                    <strong>@User.Identity.Name</strong>
+
+                                </span>
+                            </li>
+
+                            <li class="nav-item">
+                                <form asp-area="Identity"
+                                      asp-page="/Account/Logout"
+                                      method="post">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-light btn-sm">
+                                        Logout
+                                    </button>
+
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-area="Identity"
+                                   asp-page="/Account/Login">
+                                    Login
+                                </a>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="container-fluid p-0">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+    <footer class="border-top text-center text-muted py-3">
+        &copy; 2026 -  CRM
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        $(document).ready(function () {
+
+        if ('@TempData["Success"]' != '') {
+        toastr.success('@TempData["Success"]');
+        }
+
+        if ('@TempData["Error"]' != '') {
+        toastr.error('@TempData["Error"]');
+        }
+
+        if ('@TempData["Info"]' != '') {
+        toastr.info('@TempData["Info"]');
+        }
+
+        });
+    </script>
+     
+
+  <script>
+        function confirmDelete(employeeId) {
+
+        Swal.fire({
+        title: "Delete Employee?",
+        text: "This action cannot be undone.",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#d33",
+        cancelButtonColor: "#3085d6",
+        confirmButtonText: "Yes, Delete",
+        cancelButtonText: "Cancel"
+        }).then((result) => {
+
+        if (result.isConfirmed) {
+
+        document.getElementById("deleteForm-" + employeeId).submit();
+
+        }
+
+        });
+
+        }
+
+ </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+     
+</body>
+ 
+ 
+ 
+</html>

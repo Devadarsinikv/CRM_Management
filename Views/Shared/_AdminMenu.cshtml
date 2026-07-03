@@ -1,0 +1,97 @@
+﻿<!-- Dashboard -->
+<li class="nav-item dropdown">
+    <a class="nav-link text-white"
+       href="#"
+       data-bs-toggle="dropdown">
+        Dashboard
+    </a>
+
+    <ul class="dropdown-menu">
+        <li>
+            <a class="dropdown-item"
+               asp-controller="Dashboard"
+               asp-action="Index">
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item"
+               asp-controller="Report"
+               asp-action="Index">
+                Reports
+            </a>
+        </li>       
+    </ul>
+</li>
+
+<!-- Employees -->
+<li class="nav-item">
+    <a class="nav-link text-white px-3 fw-medium"
+       asp-controller="Employee"
+       asp-action="Index">
+        Employees
+    </a>
+</li>
+
+<!-- Leads -->
+<li class="nav-item dropdown">
+    <a class="nav-link text-white"
+       href="#"
+       id="leadDropdown"
+       data-bs-toggle="dropdown"
+        >
+        Leads
+    </a>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item"
+               asp-controller="Lead"
+               asp-action="Index">
+                Lead List
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item"
+               asp-controller="LeadImport"
+               asp-action="UploadCsv">
+                Import Leads
+            </a>
+        </li>
+
+        <li>
+            <a class="dropdown-item"
+               asp-controller="LeadImport"
+               asp-action="Search">
+                Lead Lookup
+            </a>
+        </li>
+
+    </ul>
+</li>
+
+<!-- Products -->
+<li class="nav-item dropdown">
+    <a class="nav-link   text-white"
+       href="#"
+       id="productDropdown"   
+       data-bs-toggle="dropdown"
+        >
+        Products
+    </a>
+
+    <ul class="dropdown-menu">
+
+        <li>
+            <a class="dropdown-item"
+               asp-controller="Product"
+               asp-action="Index">
+                Product List
+            </a>
+        </li>
+
+    </ul>
+</li>

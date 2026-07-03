@@ -1,0 +1,263 @@
+@model CRM_Management.Models.Product
+
+@{
+    ViewData["Title"] = "Create";
+}
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-header bg-white border-0 p-4">
+
+                    <div class="d-flex align-items-center">
+
+                        <div class="lookup-icon me-3">
+
+                            <i class="bi bi-box-seam"></i>
+
+                        </div>
+
+                        <div>
+
+                            <h3 class="fw-bold mb-1">
+                                Add Product
+                            </h3>
+
+                            <p class="text-muted mb-0">
+                                Create a new vehicle product.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card-body p-4">
+
+                    <form asp-action="Create">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3"></div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Brand" class="form-label fw-semibold"></label>
+
+                                <select asp-for="Brand"
+                                        id="brand"
+                                        class="form-select">
+
+                                    <option value="">Select Brand</option>
+
+                                    <option>Honda</option>
+                                    <option>TVS</option>
+                                    <option>Hero</option>
+                                    <option>Bajaj</option>
+                                    <option>Yamaha</option>
+                                    <option>Royal Enfield</option>
+                                    <option>Suzuki</option>
+
+                                </select>
+
+                                <span asp-validation-for="Brand" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Model" class="form-label fw-semibold"></label>
+
+                                <select asp-for="Model"
+                                        id="model"
+                                        class="form-select">
+
+                                    <option value="">Select Model</option>
+
+                                </select>
+
+                                <span asp-validation-for="Model" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="VehicleType" class="form-label fw-semibold"></label>
+
+                                <select asp-for="VehicleType"
+                                        class="form-select">
+
+                                    <option value="">Select Vehicle Type</option>
+
+                                    <option>Bike</option>
+
+                                    <option>Scooter</option>
+
+                                </select>
+
+                                <span asp-validation-for="VehicleType" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label asp-for="Price" class="form-label fw-semibold"></label>
+
+                                <input asp-for="Price"
+                                       class="form-control"
+                                       placeholder="Enter Product Price" />
+
+                                <span asp-validation-for="Price" class="text-danger"></span>
+
+                            </div>
+
+                            <div class="col-12 mb-4">
+
+                                <label asp-for="Availability" class="form-label fw-semibold"></label>
+
+                                <select asp-for="Availability"
+                                        class="form-select">
+
+                                    <option value="">Select Availability</option>
+
+                                    <option>Available</option>
+
+                                    <option>Out of Stock</option>
+
+                                    <option>Discontinued</option>
+
+                                </select>
+
+                                <span asp-validation-for="Availability" class="text-danger"></span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="d-flex justify-content-end">
+
+                            <a asp-action="Index"
+                               class="btn btn-light border me-2">
+
+                                <i class="bi bi-arrow-left me-2"></i>
+
+                                Back
+
+                            </a>
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+
+                                <i class="bi bi-check-circle me-2"></i>
+
+                                Save Product
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+ 
+@section Scripts
+{
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+ <script>
+
+    document.getElementById("brand").addEventListener("change", function () {
+
+        var model = document.getElementById("model");
+
+        model.innerHTML = "";
+
+        var option = document.createElement("option");
+        option.text = "-- Select Model --";
+        option.value = "";
+        model.add(option);
+
+        switch (this.value) {
+
+            case "Honda":
+
+                addModel("Activa 6G");
+                addModel("Dio");
+                addModel("Shine 125");
+                addModel("SP 125");
+                break;
+
+            case "TVS":
+
+                addModel("Jupiter");
+                addModel("Raider 125");
+                addModel("Apache RTR 160");
+                break;
+
+            case "Hero":
+
+                addModel("Splendor Plus");
+                addModel("Xtreme 125R");
+                addModel("HF Deluxe");
+                break;
+
+            case "Bajaj":
+
+                addModel("Pulsar NS200");
+                addModel("Pulsar N160");
+                addModel("CT 125X");
+                break;
+
+            case "Yamaha":
+
+                addModel("MT-15");
+                addModel("R15 V4");
+                addModel("FZ-S");
+                break;
+
+            case "Royal Enfield":
+
+                addModel("Hunter 350");
+                addModel("Classic 350");
+                addModel("Meteor 350");
+                break;
+
+            case "Suzuki":
+
+                addModel("Access 125");
+                addModel("Avenis");
+                addModel("Gixxer");
+                break;
+
+        }
+
+    });
+
+    function addModel(name)
+    {
+        var option = document.createElement("option");
+
+        option.text = name;
+        option.value = name;
+
+        document.getElementById("model").add(option);
+    }
+
+ </script>
+}

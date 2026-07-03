@@ -1,0 +1,67 @@
+﻿@model CRM_Management.Models.FollowUp
+
+<h2>Add Follow Up</h2>
+
+<form asp-action="Create">
+
+    <input type="hidden" asp-for="LeadId" />
+
+    <input type="hidden" asp-for="EmployeeId" />
+
+    <div class="mb-3">
+
+        <label>Customer</label>
+
+        <input class="form-control"
+               value="@ViewBag.CustomerName"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Assigned Employee</label>
+
+        <input class="form-control"
+               value="@ViewBag.EmployeeName"
+               readonly />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Next Follow Up Date</label>
+
+        <input asp-for="FollowUpDate"
+               type="date"
+               class="form-control" />
+
+    </div>
+
+    <div class="mb-3">
+
+        <label>Status</label>
+
+        <select asp-for="Status"
+                class="form-control">
+
+            <option>Pending</option>
+
+            <option>Completed</option>
+
+            <option>Cancelled</option>
+
+        </select>
+
+    </div>
+
+     
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Save
+
+    </button>
+
+</form>

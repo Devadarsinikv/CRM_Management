@@ -1,0 +1,64 @@
+﻿@model CRM_Management.Models.ReportVM
+
+@{
+    ViewData["Title"] = "Monthly Report";
+}
+
+<h2 class="mb-4">Monthly Report</h2>
+
+<div class="row">
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <h5>Monthly Leads</h5>
+                <h2>@Model.MonthlyLeads</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <h5>Monthly Converted</h5>
+                <h2>@Model.MonthlyConverted</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <div class="card bg-danger text-white">
+            <div class="card-body">
+                <h5>Monthly Rejected</h5>
+                <h2>@Model.MonthlyRejected</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <h5>Monthly Calls</h5>
+                <h2>@Model.MonthlyCalls</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <h5>Monthly Follow-Ups</h5>
+                <h2>@Model.MonthlyFollowUps</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">
+    Back to Reports
+</a>

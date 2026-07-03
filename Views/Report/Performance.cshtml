@@ -1,0 +1,68 @@
+﻿@model IEnumerable<CRM_Management.Models.EmployeePerformanceVM>
+
+@{
+    ViewData["Title"] = "Employee Performance";
+}
+
+<h2 class="mb-4">Employee Performance Report</h2>
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+
+        <tr>
+
+            <th>Employee</th>
+
+            <th>Role</th>
+
+            <th>Phone</th>
+
+            <th>Assigned Leads</th>
+
+            <th>Calls</th>
+
+            <th>Follow Ups</th>
+
+            <th>Converted</th>
+
+            <th>Conversion %</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+
+                <td>@item.EmployeeName</td>
+
+                <td>@item.Role</td>
+
+                <td>@item.Phone</td>
+
+                <td>@item.AssignedLeads</td>
+
+                <td>@item.CallsMade</td>
+
+                <td>@item.FollowUps</td>
+
+                <td>@item.ConvertedLeads</td>
+
+                <td>@item.ConversionRate.ToString("0.00") %</td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+ 
+<a asp-action="Index"
+   class="btn btn-secondary">
+
+    Back to Reports
+
+</a>

@@ -1,0 +1,167 @@
+﻿@model IEnumerable<CRM_Management.Models.Lead>
+
+<div class="card shadow-lg border-0 mt-3">
+
+ <div class="card-header bg-secondary text-white">
+   <div class="row align-items-center">
+    <div class="col-md-7 d-flex align-items-center">
+
+        <h3 class="mb-0 me-4">
+            📋 Leads
+        </h3>
+        <form asp-action="Index"
+                  method="get"
+                      class="d-flex  ms-4">
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control me-2"
+                       style="width:260px"
+                       placeholder="Search by Phone Number" />
+
+                <button class="btn btn-warning">
+                    🔍
+                </button>
+        </form>
+
+    </div>
+
+        <!-- Right Side -->
+        <div class="col-md-5 text-end">
+
+            <span class="me-3 fw-bold">
+                Total Leads :
+                <span class="badge bg-warning text-dark">
+                    @Model.Count()
+                </span>
+            </span>
+
+            @if (User.IsInRole("Admin"))
+            {
+                <a asp-action="Create"
+                   class="btn btn-light fw-bold">
+                    + Add Lead
+                </a>
+            }
+
+        </div>
+    </div>
+  </div>
+
+    <div class="card-body">    
+        <table class="table table-hover align-middle">
+
+            <thead style="background-color: dimgray ;color:white;">
+
+                <tr>
+
+                    <th>Name</th>
+
+                    <th>Phone</th>
+
+                    <th>Status</th>
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <th>Assigned To</th>
+                    }
+
+                    <th class="text-center">Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @foreach (var item in Model)
+                {
+                    <tr>
+
+                        <td class="fw-semibold">
+                            @item.CustomerName
+                        </td>
+
+                        <td>
+                            @item.Phone
+                        </td>
+
+                        <td>
+
+                            @if (item.Status == "Interested")
+                            {
+                                <span class="badge bg-success">
+                                    Interested
+                                </span>
+                            }
+                            else if (item.Status == "New")
+                            {
+                                <span class="badge bg-primary">
+                                    New
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">
+                                    @item.Status
+                                </span>
+                            }
+
+                        </td>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <td>
+                                @(item.Employee != null
+                                    ? item.Employee.Name
+                                    : "Not Assigned")
+                            </td>
+                        }
+
+                        <td class="text-center">
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <a asp-action="Edit"
+                                   asp-route-id="@item.LeadId"
+                                   class="btn btn-outline-primary btn-sm me-1">
+                                    ✏️ Edit
+                                </a>
+
+                                <a asp-action="Assign"
+                                   asp-route-id="@item.LeadId"
+                                   class="btn btn-outline-success btn-sm">
+                                    👤 Assign
+                                </a>
+                            }
+
+                            @if (User.IsInRole("Telecaller"))
+                            {
+                                <a asp-controller="Telecaller"
+                                   asp-action="Modify"
+                                   asp-route-id="@item.LeadId"
+                                   class="btn btn-outline-primary btn-sm me-1">
+                                    📞 Modify
+                                </a>
+
+                                <a asp-controller="Telecaller"
+                                   asp-action="CallHistory"
+                                   asp-route-id="@item.LeadId"
+                                   class="btn btn-outline-info btn-sm">
+                                    🕘 View History
+                                </a>
+                            }
+
+                        </td>
+
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

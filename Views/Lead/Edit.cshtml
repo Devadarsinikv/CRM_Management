@@ -1,0 +1,82 @@
+﻿@model CRM_Management.Models.Lead
+
+<h2>Edit Lead</h2>
+
+<form asp-action="Edit">
+
+    <input type="hidden" asp-for="LeadId" />
+
+    <div class="mb-3">
+        <label>Name</label>
+        <input asp-for="CustomerName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>DOB</label>
+        <input asp-for="DateOfBirth" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Gender</label>
+        <select asp-for="Gender" class="form-control">
+            <option value="">-- Select Gender --</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>City</label>
+        <input asp-for="City" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Pincode</label>
+        <input asp-for="Pincode" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Interested Product</label>
+
+        <select asp-for="PreferredProductId"
+                asp-items="ViewBag.Products"
+                class="form-control">
+
+            <option value="">-- Select Product --</option>
+
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Status</label>
+
+        <select asp-for="Status" class="form-control">
+            <option>New</option>
+            <option>Contacted</option>
+            <option>Interested</option>
+            <option>Site Visit</option>
+            <option>Booked</option>
+            <option>Converted</option>
+            <option>Rejected</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Update
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Back
+    </a>
+
+</form>

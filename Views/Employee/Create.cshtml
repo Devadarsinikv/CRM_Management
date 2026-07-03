@@ -1,0 +1,45 @@
+﻿@model CRM_Management.Models.Employee
+
+<h2>Add Employee</h2>
+
+<form asp-action="Create">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="mb-2">
+        <label>Name</label>
+        <input asp-for="Name" class="form-control" placeholder="Enter Employee Name" />
+    </div>
+
+    <div class="mb-2"> 
+         <label>Email</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter Email Address" />
+    </div> 
+
+    <div class="mb-2">
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" placeholder="Enter Phone Number" />
+    </div>
+
+    <div class="mb-2">
+        <label>Password</label>
+        <input asp-for="Password" class="form-control" type="password" placeholder="Enter Password" />
+    </div>
+
+    <div class="mb-2">
+        <label>Role</label>
+
+        <select asp-for="RoleId" class="form-control">
+            <option value="1">Admin</option>
+            <option value="2">Manager</option>
+            <option value="3">Telecaller</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Save
+    </button>
+
+</form>
+@section Scripts
+{
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<CRM_Management.Models.CallLog>
+
+@{
+    ViewData["Title"] = "Call Logs";
+}
+
+<h2>Call Logs</h2>
+
+ 
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Lead</th>
+            <th>Employee</th>
+            <th>Call Date</th>
+            <th>Status</th>
+            <th>Remarks</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Lead?.CustomerName</td>
+
+                <td>@item.Employee?.Name</td>
+
+                <td>@item.CallDate</td>
+
+                <td>@item.CallStatus</td>
+
+                
+            </tr>
+        }
+
+    </tbody>
+
+</table>

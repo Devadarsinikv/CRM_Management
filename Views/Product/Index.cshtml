@@ -1,0 +1,154 @@
+@model IEnumerable<CRM_Management.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2 class="fw-bold mb-1">
+                Product Management
+            </h2>
+
+            <p class="text-muted mb-0">
+                Manage all available products
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+
+            <i class="bi bi-plus-circle me-2"></i>
+
+            Add Product
+
+        </a>
+
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-4">
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table align-middle product-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Brand</th>
+
+                            <th>Model</th>
+
+                            <th>Vehicle Type</th>
+
+                            <th>Price</th>
+
+                            <th>Status</th>
+
+                            <th class="text-center">
+                                Actions
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>@item.Brand</td>
+
+                                <td class="fw-semibold">
+                                    @item.Model
+                                </td>
+
+                                <td>@item.VehicleType</td>
+
+                                <td>
+                                    ₹ @item.Price.ToString("N0")
+                                </td>
+
+                                <td>
+
+                                    @if (item.Availability == "Available")
+                                    {
+                                        <span class="badge bg-success-subtle text-success px-3 py-2">
+
+                                            @item.Availability
+
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger-subtle text-danger px-3 py-2">
+
+                                            @item.Availability
+
+                                        </span>
+                                    }
+
+                                </td>
+
+                                <td class="text-center">
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-outline-warning btn-sm me-1">
+
+                                        <i class="bi bi-pencil-square"></i>
+
+                                    </a>
+
+                                    <a asp-action="Details"
+                                       asp-route-id="@item.ProductId"
+                                       class="btn btn-outline-info btn-sm me-1">
+
+                                        <i class="bi bi-eye"></i>
+
+                                    </a>
+
+                                    <form id="deleteForm-@item.ProductId"
+                                          asp-action="Delete"
+                                          asp-route-id="@item.ProductId"
+                                          method="post"
+                                          class="d-inline">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="button"
+                                                class="btn btn-outline-danger btn-sm"
+                                                onclick="confirmDelete(@item.ProductId)">
+
+                                            <i class="bi bi-trash"></i>
+
+                                        </button>
+
+                                    </form>
+
+                                </td>
+
+                            </tr>
+                        }
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

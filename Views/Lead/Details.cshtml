@@ -1,0 +1,175 @@
+﻿@model CRM_Management.Models.Lead
+
+@{
+    ViewData["Title"] = "Lead Details";
+
+    int age = 0;
+
+    if (Model.DateOfBirth.HasValue)
+    {
+        age = DateTime.Today.Year - Model.DateOfBirth.Value.Year;
+
+        if (Model.DateOfBirth.Value > DateTime.Today.AddYears(-age))
+        {
+            age--;
+        }
+    }
+}
+
+<div class="container mt-4">
+
+    <div class="row">
+
+        <!-- LEFT SIDE : Lead Details -->
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Lead Details</h5>
+                </div>
+
+                <div class="card-body p-2">
+
+                    <table class="table table-sm table-borderless mb-0">
+
+                        <tr>
+                            <th>Name</th>
+                            <td>@Model.CustomerName</td>
+                        </tr>
+
+                        <tr>
+                            <th>Phone</th>
+                            <td>@Model.Phone</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>@Model.Email</td>
+                        </tr>
+
+                        <tr>
+                            <th>DOB</th>
+                            <td>@(Model.DateOfBirth?.ToString("dd-MM-yyyy"))</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age</th>
+                            <td>@age Years</td>
+                        </tr>
+
+                        <tr>
+                            <th>Gender</th>
+                            <td>@Model.Gender</td>
+                        </tr>
+
+                        <tr>
+                            <th>City</th>
+                            <td>@Model.City</td>
+                        </tr>
+
+                        <tr>
+                            <th>Pincode</th>
+                            <td>@Model.Pincode</td>
+                        </tr>
+
+                        <tr>
+                            <th>Product</th>
+                            <td>
+                                @(Model.PreferredProduct != null
+                                    ? Model.PreferredProduct.DisplayName
+                                    : "Not Selected")
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Status</th>
+                            <td>@Model.Status</td>
+                        </tr>
+
+                        <tr>
+                            <th>Assigned</th>
+                            <td>@(Model.Employee?.Name ?? "Not Assigned")</td>
+                        </tr>
+
+                        <tr>
+                            <th>Created</th>
+                            <td>@Model.CreatedDate.ToString("dd-MM-yyyy")</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE : Conversation History -->
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+
+                    <h4 class="mb-0">Conversation History</h4>
+                    @if(User.IsInRole("Telecaller")){
+                    <a asp-controller="Conversation"
+                       asp-action="Create"
+                       asp-route-leadId="@Model.LeadId"
+                       class="btn btn-light btn-sm">
+                        + Add Conversation
+                    </a>
+                    }
+
+                </div>
+
+                <div class="card-body">
+
+                    @if (Model.Conversations != null && Model.Conversations.Any())
+                    {
+                        foreach (var item in Model.Conversations.OrderByDescending(c => c.ConversationDate))
+                        {
+                            <div class="card mb-3 border-left-primary">
+
+                                <div class="card-body">
+
+                                    <p>
+                                        <strong>Date :</strong>
+                                        @item.ConversationDate.ToString("dd-MM-yyyy hh:mm tt")
+                                    </p>
+
+                                    <p>
+                                        <strong>Employee :</strong>
+                                        @item.Employee?.Name
+                                    </p>
+
+                                    <p>
+                                        <strong>Conversation :</strong>
+                                    </p>
+
+                                    <div class="border rounded p-3 bg-light">
+                                        @item.ConversationNotes
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="alert alert-info">
+                            No conversation history available.
+                        </div>
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
